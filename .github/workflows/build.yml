@@ -5,6 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Unpack sources
+        run: |
+          unzip -o yuki-winter-companion.zip
+          cp -r yuki/src .
+          ls -R src | head -50
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
